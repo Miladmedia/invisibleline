@@ -27,6 +27,20 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Generate Release Keystore for APK Signing
+        run: |
+          if [ ! -f app/release-keystore.jks ]; then
+            keytool -genkeypair -v \
+              -keystore app/release-keystore.jks \
+              -alias invisibleline \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass invisibleline123 \
+              -keypass invisibleline123 \
+              -dname "CN=InvisibleLine, OU=App, O=InvisibleLine, L=Tehran, ST=Tehran, C=IR"
+          fi
+
       - name: Build Debug & Release APKs
         run: |
           if [ -f ./gradlew ]; then
