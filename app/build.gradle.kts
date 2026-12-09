@@ -22,10 +22,23 @@ android {
         }
     }
 
+    signingConfigs {
+        create("release") {
+            val ksFile = file(System.getenv("KEYSTORE_FILE") ?: "release-keystore.jks")
+            if (ksFile.exists()) {
+                storeFile = ksFile
+                storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "invisibleline123"
+                keyAlias = System.getenv("KEY_ALIAS") ?: "invisibleline"
+                keyPassword = System.getenv("KEY_PASSWORD") ?: "invisibleline123"
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
