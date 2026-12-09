@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">خط نامرئی</string>
+    <string name="widget_description">رادار وضعیت جوی رابطه و ارسال پالس لمسی</string>
+    <string name="channel_window_name">دریچه‌های زمانی</string>
+    <string name="channel_capsule_name">کپسول زمان شبانه</string>
+    <string name="channel_pulse_name">پالس و وضعیت جوی</string>
+</resources>

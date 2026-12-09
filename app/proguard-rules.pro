@@ -1,0 +1,4 @@
+-keep class com.invisibleline.app.domain.model.** { *; }
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-dontwarn org.eclipse.paho.**
+-dontwarn org.webrtc.**
